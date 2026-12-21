@@ -70,6 +70,9 @@ def validate(text):
     # Revision lock (in-window): the horizon is stated exactly
     # once, so the call reads as one commitment (criterion 2).
     assert text.count("12 months") == 1
+    # Second revision: Bitcoin is named exactly twice — once in
+    # the call, once in the mirror — never a third time (crit. 5).
+    assert text.count("Bitcoin") == 2
     return text
 
 
