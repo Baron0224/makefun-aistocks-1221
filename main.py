@@ -67,6 +67,9 @@ def validate(text):
     # Criterion 2: no hedge words.
     for hedge in ("might", "maybe", "could", "perhaps"):
         assert hedge not in text
+    # Revision lock (in-window): the horizon is stated exactly
+    # once, so the call reads as one commitment (criterion 2).
+    assert text.count("12 months") == 1
     return text
 
 
